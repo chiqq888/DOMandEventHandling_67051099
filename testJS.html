@@ -147,10 +147,18 @@
                 htmlContent += `<li>${selectedSkillsArray[i]}</li>`;
             }
             htmlContent += "</ul>";
-            
+
             dispDetails.innerHTML = htmlContent;
         }
 
+        const avatarUrl = document.getElementById('avatarUrl');
+        const avatarImg = document.getElementById('avatarImg');
+
+        avatarUrl.addEventListener('input', function(event){
+            const urlText = event.target.value;
+            avatarImg.setAttribute("src",urlText)
+        })
+        
     </script>
     </body>
 </html>
