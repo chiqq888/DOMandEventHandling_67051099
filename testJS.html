@@ -117,19 +117,60 @@
             if(curText === "") {
                 disName.innerText="";
             } else {
-                disName.innerText=curText;
+                disName.innerText="ชื่อ: " + curText;;
             }
         })
         
-        const allSkillsCheckboxes = document.querySelectorAll('input[name="skills"]');
-        const dispDetails = document.querySelector('#dispDetails');
+        // const allSkillsCheckboxes = document.querySelectorAll('input[name="skills"]');
+        // const dispDetails = document.querySelector('#dispDetails');
 
-        function getSelectedSkills() {
-            const checkedBox = document.querySelectorAll('input[namr="skills"]:checked')
+        // function getSelectedSkills() {
+        //     const checkedBox = document.querySelectorAll('input[namr="skills"]:checked');
+        //     let selectedSkillsArray = [];
+        //     checkedBox.forEach(function(checkbox) {
+        //         selectedSkillsArray.push(checkbox.value);
+        //     })
+        // }
+        
+        // function showSelectedSkills(){     
+        // }
+
+        // ส่วนที่ 1: ฟังก์ชันรับ Array แล้วสร้างโครงสร้าง ul, li แทรกด้วย innerHTML
+        function updateSkillsHTML(skillsArray) {
+            const dispDetails = document.getElementById("dispDetails");
+
+            if (skillsArray.length === 0) {
+                dispDetails.innerHTML = "รายละเอียด: -";
+                return;
+            }
+
+            let htmlContent = "รายละเอียด: <ul>";
+            for (let i = 0; i < skillsArray.length; i++) {
+                htmlContent += `<li>${skillsArray[i]}</li>`;
+            }
+            htmlContent += "</ul>";
+
+            dispDetails.innerHTML = htmlContent;
         }
 
-        
+        // ส่วนที่ 2: ดักจับตอนคนติ๊ก Checkbox แล้วรวบรวมค่าส่งไปให้ฟังก์ชันด้านบน
+        const skillCheckboxes = document.querySelectorAll('input[name="skills"]');
 
+        skillCheckboxes.forEach(function(checkbox) {
+            checkbox.addEventListener("change", function() {
+                let selectedSkills = [];
+                // กวาดหาตัวที่ถูกติ๊ก
+                const checkedBoxes = document.querySelectorAll('input[name="skills"]:checked');
+                
+                // ดึงค่ามาใส่ Array
+                checkedBoxes.forEach(function(checkedItem) {
+                    selectedSkills.push(checkedItem.value);
+                });
+                
+                // โยน Array ไปทำงานต่อ
+                updateSkillsHTML(selectedSkills);
+            });
+        });
 
 
     </script>
