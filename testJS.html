@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript DOM & Event Lab</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        .form-group { margin-bottom: 15px; }
+        .card{ border: 1px solid #ccc; padding: 15px; border-radius: 8px; margin-top: 10px; }
+        .highlight { background-color: #fff3cd; border-color: #ffeeba; }
+        .text-danger { color: red; }
+    </style>
+</head>
+<body>
+    <h2>ฟอร์มลงทะเบียนสมาชิก (Registration Form)</h2>
+
+    <form id="regForm">
+        <divclass="form-group">
+            <label>ชื่อ-นามสกุล:</label>
+            <input onkeyup="validateNameLength()" type="text" id="fullname" class="input-field" placeholder="กรอกชื่อ-นามสกุล">
+            <span id="nameError" class="text-danger"></span>
+        </div>
+
+        <divclass="form-group">
+            <label>แผนก/สาขา:</label>
+            <select onchange="changed(this.value)" id="department" class="input-field">
+                <option value="">-- เลือกแผนก --</option>
+                <option value="IT">เทคโนโลยีสารสนเทศ</option>
+                <option value="MKT">การตลาด</option>
+                <option value="HR">ทรัพยากรบุคคล</option>
+            </select>
+        </div>
+
+        <divclass="form-group">
+            <label>ระดับประสบการณ์:</label><br>
+            <input type="radio" name="level" value="Junior" class="user-level">Junior
+            <input type="radio" name="level" value="Senior" class="user-level">Senior
+        </div>
+
+        <divclass="form-group">
+            <label>ทักษะ ความสามารถ (เลือกได้มากกว่า 1):</label><br>
+            <input type="checkbox" name="skills"value="HTML/CSS"> HTML/CSS
+            <input type="checkbox" name="skills" value="JavaScript">JavaScript
+            <input type="checkbox" name="skills"value="Database"> Database
+        </div>
+
+        <divclass="form-group">
+            <label>โปรไฟล์รูปภาพ (URL):</label>
+            <input type="text" id="avatarUrl"placeholder="วางลิงกร์ูปภาพที่นี่">
+        </div>
+
+        <button onclick="alert('กำลังประมวลผล ... ')" type="button" id="btnPreview">ดูตัวอย่างข้อมูล</button>
+        <button type="submit" id="btnSubmit">ลงทะเบียน</button>
+    </form>
+
+    <hr>
+
+    <h3>พ้ืนที่แสดงผล(Preview Area)</h3>
+    <div id="previewCard" onmouseover="changeBG()" onmouseout="changeBG2()" class="card">
+        <img id="avatarImg" src="https://via.placeholder.com/100" alt="Profile" width="100">
+        <h4 id="dispName">ชื่อ: -</h4>
+        <p id="dispDept">แผนก: -</p>
+        <p id="dispDetails">รายละเอียด: -</p>
+        <div id="jsonResult"></div>
+    </div>
+    <!-- เขียน JavaScript ไวด้า้นล่างสุด -->
+    <script>
+        // โค้ด JavaScript ในแต่ละขอ้จะถูกเขียนบริเวณนี้
+
+        // const PreviewBtn = document.getElementById('btnPreview');
+        // console.log(PreviewBtn);
+
+        // const GetByClassName = document.getElementsByClassName('input-field');
+        // console.log(GetByClassName);
+
+        // const CssSelector = document.querySelector('input[name="level"]');
+        // console.log(CssSelector);
+
+        // const QuerySelector = document.querySelectorAll('[name="skills"]');
+        // QuerySelector.forEach(el => {
+        //     console.log(el)
+        // })
+
+        function changed(value) {
+            console.log(value)
+        }
+
+        const nameInput = document.getElementById("fullname");
+        const errorSpan = document.getElementById("nameError");
+        function validateNameLength(){
+            const currentText = nameInput.value;
+            if(currentText.length > 0 && currentText.length < 3) {
+                errorSpan.innerText="ชื่อต้องยาวอย่างน้อย 3 ตัวอักษร";
+            } else {
+                errorSpan.innerText=""
+            }
+        }
+
+        const card = document.getElementById("previewCard");
+        function changeBG() {
+            card.style.backgroundColor="red"
+        }
+        function changeBG2() {
+            card.style.backgroundColor=""
+        }
+
+        const regForm = document.getElementById('regForm');
+        regForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // ยับยั้งการ Refresh หน้าจอของ Form
+            console.log("Event Type:", event.type);
+            console.log("Target Element:", event.target);
+        });
+        
+        const disName = document.getElementById("dispName");
+        nameInput.addEventListener("input", function(event) {
+            const curText = event.target.value;
+            if(curText === "") {
+                disName.innerText="";
+            } else {
+                disName.innerText=curText;
+            }
+        })
+        
+        const allSkillsCheckboxes = document.querySelectorAll('input[name="skills"]');
+        const dispDetails = document.querySelector('#dispDetails');
+
+        function getSelectedSkills() {
+            const checkedBox = document.querySelectorAll('input[namr="skills"]:checked')
+        }
+
+        
+
+
+
+    </script>
+    </body>
+</html>
