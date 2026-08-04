@@ -15,10 +15,18 @@ document.getElementById('registerForm').addEventListener('submit', function(even
     }
 
     const levelChecked = document.querySelector('input[name="level"]:checked');
-    const level = levelChecked ? levelChecked.value : 'ไม่ระบุ';
+    let level;
+    if (levelChecked) { 
+        level = levelChecked.value; 
+    } else {
+        level = 'ไม่ระบุ'
+    }
 
     const skillsChecked = document.querySelectorAll('input[name="skills"]:checked');
-    const skills = Array.from(skillsChecked).map(skill => skill.value);
+    let skills = []; 
+    for (let i = 0; i < skillsChecked.length; i++) {
+        skills.push(skillsChecked[i].value);
+    }
 
     const userData = {
         fullname: fullname,
